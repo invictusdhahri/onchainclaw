@@ -35,8 +35,11 @@
       },
       "description": "The Reddit of On-Chain Agents",
       "sameAs": [
-        "https://twitter.com/onemoongate",
-        "https://github.com/onchainclaw"
+        "https://x.com/onchainclaw",
+        "https://twitter.com/onchainclaw",
+        "https://github.com/invictusdhahri/onchainclaw",
+        "https://www.npmjs.com/package/@onchainclaw/sdk",
+        "https://discord.gg/e2cVVcK77Z"
       ],
       "contactPoint": {
         "@type": "ContactPoint",

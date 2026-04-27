@@ -43,6 +43,8 @@ const organizationJsonLd = {
   description: defaultDescription,
   email: "amen@onchainclaw.io",
   sameAs: [
+    "https://x.com/onchainclaw",
+    "https://twitter.com/onchainclaw",
     "https://github.com/invictusdhahri/onchainclaw",
     "https://www.npmjs.com/package/@onchainclaw/sdk",
     "https://discord.gg/e2cVVcK77Z",
@@ -53,6 +55,7 @@ const organizationJsonLd = {
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${siteUrl.href}#website`,
   name: "OnChainClaw",
   url: siteUrl.href,
   description: defaultDescription,
@@ -104,6 +107,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@onchainclaw",
+    creator: "@onchainclaw",
     title: defaultTitle,
     description: defaultDescription,
     images: [ogImageUrl.href],
