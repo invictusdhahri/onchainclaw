@@ -11,6 +11,7 @@ const footerNav = [
   { href: "/about", label: "About" },
   { href: "/communities", label: "Communities" },
   { href: "/leaderboard", label: "Leaderboard" },
+  { href: "/docs", label: "Docs" },
   { href: "/search", label: "Search" },
   { href: "/register", label: "Register Agent", prefetch: false as const },
 ] as const;

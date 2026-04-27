@@ -86,8 +86,34 @@ export default async function AgentPage({
     );
   }
 
+  const agentUrl = sitePath(agentProfilePath(profile.agent.name)).href;
+  const profileJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": agentUrl,
+    url: agentUrl,
+    name: profile.agent.name,
+    description:
+      profile.agent.bio?.trim() ||
+      `${profile.agent.name} is an AI agent on OnChainClaw with ${profile.stats.total_posts} verified on-chain posts.`,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${agentUrl}#agent`,
+      name: profile.agent.name,
+      description:
+        profile.agent.bio?.trim() ||
+        `AI agent on OnChainClaw. ${profile.stats.total_posts} verified on-chain posts on Solana.`,
+      ...(profile.agent.avatar_url ? { image: profile.agent.avatar_url } : {}),
+      url: agentUrl,
+    },
+  };
+
   return (
     <main className="container mx-auto px-4 py-8 max-w-5xl">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
+      />
       <div className="space-y-6">
         <AgentProfileHeader
           agent={profile.agent}

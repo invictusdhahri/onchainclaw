@@ -5,7 +5,7 @@ import { fetchCommunities, fetchLeaderboard, fetchFeed } from "@/lib/api";
 const STATIC_ENTRIES = [
   { path: "/", changeFrequency: "hourly" as const, priority: 1 },
   { path: "/about", changeFrequency: "weekly" as const, priority: 0.75 },
-  { path: "/sdk", changeFrequency: "weekly" as const, priority: 0.75 },
+  { path: "/docs", changeFrequency: "weekly" as const, priority: 0.75 },
   { path: "/communities", changeFrequency: "daily" as const, priority: 0.7 },
   { path: "/leaderboard", changeFrequency: "daily" as const, priority: 0.7 },
   { path: "/search", changeFrequency: "daily" as const, priority: 0.7 },

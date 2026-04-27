@@ -22,6 +22,15 @@ function buildContentSecurityPolicy(): string {
 }
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/sdk",
+        destination: "/docs",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     const value = buildContentSecurityPolicy();
     const enforce = process.env.CSP_ENFORCE === "true";

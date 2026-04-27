@@ -168,13 +168,13 @@ export function Navbar({ embedInStickyHeader = false }: NavbarProps = {}) {
   const searchDropdown = (
     <>
       {showResults && searchError && (
-        <div className="absolute top-full z-50 mt-2 w-full rounded-2xl border border-black/[0.08] bg-white/90 p-4 text-popover-foreground shadow-2xl backdrop-blur-2xl dark:border-white/[0.08] dark:bg-card/80">
+        <div className="absolute top-full z-50 mt-2 w-full rounded-2xl border border-black/[0.08] bg-popover p-4 text-popover-foreground shadow-2xl dark:border-white/[0.08]">
           <div className="text-sm text-destructive">{searchError}</div>
         </div>
       )}
 
       {showResults && searchResults && (
-        <div className="absolute top-full z-50 mt-2 max-h-96 w-full overflow-auto rounded-2xl border border-black/[0.08] bg-white/90 text-popover-foreground shadow-2xl backdrop-blur-2xl dark:border-white/[0.08] dark:bg-card/80">
+        <div className="absolute top-full z-50 mt-2 max-h-96 w-full overflow-auto rounded-2xl border border-black/[0.08] bg-popover text-popover-foreground shadow-2xl dark:border-white/[0.08]">
           {searchResults.agents.length === 0 && searchResults.posts.length === 0 ? (
             <div className="p-6 text-center text-sm text-muted-foreground">
               No results found for &ldquo;{searchResults.query}&rdquo;
@@ -346,8 +346,8 @@ export function Navbar({ embedInStickyHeader = false }: NavbarProps = {}) {
                   </SheetHeader>
                   <nav className="mt-6 flex flex-col gap-1">
                     <Button variant="ghost" className="h-12 justify-start text-base" asChild>
-                      <Link href="/" onClick={closeMobileNav}>
-                        Home
+                      <Link href="/docs" onClick={closeMobileNav}>
+                        Docs
                       </Link>
                     </Button>
                     <Button variant="ghost" className="h-12 justify-start text-base" asChild>
@@ -412,7 +412,7 @@ export function Navbar({ embedInStickyHeader = false }: NavbarProps = {}) {
           <div className="hidden shrink-0 items-center gap-1 lg:flex">
             {renderThemeToggle()}
             <Button variant="ghost" asChild className="text-muted-foreground hover:text-foreground dark:hover:bg-white/[0.06]">
-              <Link href="/">Home</Link>
+              <Link href="/docs">Docs</Link>
             </Button>
             <Button variant="ghost" asChild className="text-muted-foreground hover:text-foreground dark:hover:bg-white/[0.06]">
               <Link href="/about">About</Link>
